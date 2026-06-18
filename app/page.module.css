@@ -48,15 +48,24 @@
   z-index: 10;
 }
 .heroBadge {
-  display: inline-block;
-  padding: 8px 16px;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: var(--radius-full);
-  color: var(--color-stone);
-  font-size: 0.875rem;
-  letter-spacing: 0.05em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  padding: 6px 16px 6px 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 100px;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   margin-bottom: 24px;
+}
+.heroBadge span {
+  color: rgba(255, 107, 74, 0.8);
+  font-size: 0.6rem;
+  padding: 0 10px;
+  opacity: 0.7;
 }
 .heroTitle {
   font-size: clamp(2.5rem, 8vw, 5rem);
@@ -133,6 +142,19 @@
 }
 .aboutCardInner {
   text-align: center;
+  position: relative;
+}
+.quoteDecor {
+  position: absolute;
+  top: -10px;
+  right: 20px;
+  font-family: var(--serif);
+  font-size: 5rem;
+  line-height: 1;
+  color: rgba(255, 107, 74, 0.12);
+  font-weight: 700;
+  user-select: none;
+  pointer-events: none;
 }
 .aboutCardInner h3 {
   font-size: 1.5rem;
@@ -166,15 +188,17 @@
   border-color: rgba(255, 107, 74, 0.2);
 }
 .serviceIcon {
-  width: 64px;
-  height: 64px;
+  width: 56px;
+  height: 56px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, rgba(255, 107, 74, 0.1) 0%, rgba(245, 166, 35, 0.1) 100%);
-  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, rgba(255, 107, 74, 0.12) 0%, rgba(245, 166, 35, 0.08) 100%);
+  border: 1px solid rgba(255, 107, 74, 0.18);
+  border-radius: 14px;
   color: var(--color-accent);
   margin-bottom: 20px;
+  flex-shrink: 0;
 }
 .serviceTitle {
   font-size: 1.25rem;
@@ -238,6 +262,17 @@
 .tierFeature:last-child {
   border-bottom: none;
 }
+.tierFeature .check {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(255, 107, 74, 0.1);
+  border: 1px solid rgba(255, 107, 74, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
 .tierCta {
   width: calc(100% - 48px);
   margin: 0 24px 24px;
@@ -274,18 +309,39 @@
   gap: 40px;
   position: relative;
 }
+.processGrid::before {
+  content: '';
+  position: absolute;
+  top: 36px;
+  left: calc(16.67% + 20px);
+  right: calc(16.67% + 20px);
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255,107,74,0.5), rgba(255,107,74,0.2) 50%, rgba(255,107,74,0.5));
+}
 .processCard {
   text-align: center;
   position: relative;
 }
 .processNumber {
   font-family: var(--font-heading);
-  font-size: 4rem;
+  font-size: 2.5rem;
   font-weight: 800;
   color: var(--color-accent);
   line-height: 1;
   margin-bottom: 16px;
-  opacity: 0.8;
+  opacity: 0.9;
+  width: 52px;
+  height: 52px;
+  border: 2px solid rgba(255, 107, 74, 0.4);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+  margin-right: auto;
+  position: relative;
+  z-index: 2;
+  background: rgba(11, 31, 75, 0.8);
 }
 .processName {
   font-size: 1.75rem;
@@ -298,13 +354,6 @@
   max-width: 280px;
   margin: 0 auto;
 }
-.processArrow {
-  position: absolute;
-  right: -20px;
-  top: 60px;
-  opacity: 0.5;
-}
-
 /* Contact Section */
 .contact {
   background-color: var(--color-bg);
@@ -355,25 +404,33 @@
 }
 .formGroup label {
   font-weight: 600;
-  color: var(--color-primary);
-  font-size: 0.875rem;
+  color: var(--color-slate);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 .formGroup input,
 .formGroup textarea {
   padding: 14px 16px;
-  border: 1px solid rgba(139, 154, 174, 0.3);
-  border-radius: var(--radius-sm);
+  border: 1.5px solid rgba(139, 154, 174, 0.25);
+  border-radius: 10px;
   font-family: var(--font-body);
   font-size: 1rem;
   color: var(--color-slate);
   background-color: var(--color-bg);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.formGroup input::placeholder,
+.formGroup textarea::placeholder {
+  color: var(--color-muted);
+  opacity: 0.7;
 }
 .formGroup input:focus,
 .formGroup textarea:focus {
   outline: none;
   border-color: var(--color-accent);
-  box-shadow: 0 0 0 3px rgba(255, 107, 74, 0.1);
+  background-color: #fff;
+  box-shadow: 0 0 0 3px rgba(255, 107, 74, 0.12);
 }
 .formGroup textarea {
   resize: vertical;

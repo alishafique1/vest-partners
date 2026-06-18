@@ -2,25 +2,22 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'VEST Partners | Business Partner Networking & Events',
-  description: 'We build smarter ecosystems for business partners — connecting them to strategize, collaborate, and deliver exceptional events that drive real growth.',
-  keywords: 'business networking, partner events, B2B networking, Mississauga events, GTA business events',
+  title: 'Semi Group Inc. | B2B Partner Networking & Events — Mississauga & GTA',
+  description: 'Semi Group connects ambitious professionals through high-impact networking events, structured partnership programs, and referral systems that drive measurable business growth in Mississauga and the GTA.',
+  keywords: 'B2B networking Mississauga, partner events GTA, business networking Toronto, referral programs, event planning Mississauga',
   openGraph: {
-    title: 'VEST Partners | Business Partner Networking & Events',
-    description: 'We build smarter ecosystems for business partners — connecting them to strategize, collaborate, and deliver exceptional events that drive real growth.',
+    title: 'Semi Group Inc. | B2B Partner Networking',
+    description: 'High-impact networking events, structured partnerships, and referral programs for ambitious GTA professionals.',
     type: 'website',
   },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <head>
-        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1"/>
       </head>
       <body>{children}</body>
     </html>
