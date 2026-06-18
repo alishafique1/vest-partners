@@ -3,6 +3,10 @@
 import { useState, useEffect, useRef, FormEvent } from 'react';
 import Image from 'next/image';
 
+// Allow CSS custom properties in inline styles
+type CSSVars = { [key: `--${string}`]: string | number | undefined };
+type CSSProperties = import('react').CSSProperties & CSSVars;
+
 // ─── Scroll reveal ─────────────────────────────────────────
 function useReveal() {
   const ref = useRef<HTMLDivElement>(null);
@@ -139,7 +143,7 @@ function Outcomes() {
       <div className="container">
         <div className="grid" ref={r}>
           {outcomes.map((o, i) => (
-            <div key={i} className="oc reveal" style={{'--d':`${i*.08}s`}}>
+            <div key={i} className="oc reveal" style={{'--d':`${i*0.08}s`} as CSSProperties}>
               <div className="oc-icon">{o.icon}</div>
               <h4>{o.title}</h4>
               <p>{o.body}</p>
@@ -408,6 +412,9 @@ function Footer() {
 }
 
 // ─── Page ───────────────────────────────────────────────────
+// Opt out of static generation — this page uses IntersectionObserver
+export const dynamic = 'force-dynamic';
+
 export default function Home() {
   useEffect(() => {
     const els = document.querySelectorAll('.reveal');
