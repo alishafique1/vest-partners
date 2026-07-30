@@ -276,7 +276,7 @@ function Tiers() {
         <div className="sec-head">
           <span className="eyebrow">Partner Tiers</span>
           <h2>Find Your Level</h2>
-          <p>Whether you are just getting started or you want to own the room, there is a spot for you.</p>
+          <p>From emerging partners to event power players, choose the tier that matches your ambition and gives you the visibility, access, and support you need.</p>
         </div>
         <div className="tiers-grid">
           {tiers.map((t, i) => (
